@@ -1,0 +1,11 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<ViewSettingsDialog confirm=".onFilterDialogConfirm" id="filterDialog">
+		<filterItems>
+			<ViewSettingsFilterItem text="Ship Country" key="ShipCountry" items="{filterModel>/countries}">
+				<items>
+					<ViewSettingsItem text="{filterModel>country}" key="{filterModel>country}"/>
+				</items>
+			</ViewSettingsFilterItem>
+		</filterItems>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>
