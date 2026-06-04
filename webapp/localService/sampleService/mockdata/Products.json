@@ -1,0 +1,8 @@
+{
+  "d": {
+    "results": [
+      { "ProductID": "1", "ProductName": "Sample Product 1" },
+      { "ProductID": "2", "ProductName": "Sample Product 2" }
+    ]
+  }
+}

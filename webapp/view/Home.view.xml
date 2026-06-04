@@ -1,0 +1,48 @@
+<mvc:View controllerName="ordersapp.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <Table id="idordersTable" items="{/Orders}" growing="true" growingThreshold="30">
+                <headerToolbar>
+                    <OverflowToolbar id="otbHeader">
+                        <Title text="{i18n>tableTitle}"/>
+                        <ToolbarSpacer/>
+                        <SearchField width="20%" search="onSearch" placeholder="Search OrderID"/>
+                        <Button text="Sort" icon="sap-icon://sort" type="Emphasized" press="onsort"/>
+                        <Button text="Filter" icon="sap-icon://filter" type="Emphasized" press="onfilter"/>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column>
+                        <Text text="Order ID"/>
+                    </Column>
+                    <Column>
+                        <Text text="Customer ID"/>
+                    </Column>
+                    <Column>
+                        <Text text="Ship Name"/>
+                    </Column>
+                    <Column>
+                        <Text text="Ship City"/>
+                    </Column>
+                    <Column>
+                        <Text text="Ship Country"/>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Navigation" press="onOrderPress">
+                        <cells>
+                            <ObjectIdentifier title="{OrderID}"/>
+                            <Text text="{CustomerID}"/>
+                            <Text text="{ShipName}"/>
+                            <Text text="{ShipCity}"/>
+                            <Text text="{ShipCountry}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
+ 

@@ -1,0 +1,68 @@
+<mvc:View controllerName="ordersapp.controller.OrderDetail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form">
+    <Page id="orderDetailPage" title="Order Details" showNavButton="true" navButtonPress="onNavBack">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <form:SimpleForm id="orderHeaderForm" title="Order Information" editable="false">
+                    <Label text="Order ID"/>
+                    <Text id="txtOrderID" text="{OrderID}"/>
+                    <Label text="Customer ID"/>
+                    <Text id="txtCustomerID" text="{CustomerID}"/>
+                    <Label text="Order Date"/>
+                    <Text id="txtOrderDate" text="{path: 'OrderDate', type: 'sap.ui.model.type.DateTime', formatOptions: {style: 'medium'}}"/>
+                    <Label text="Required Date"/>
+                    <Text id="txtRequiredDate" text="{path: 'RequiredDate', type: 'sap.ui.model.type.DateTime', formatOptions: {style: 'medium'}}"/>
+                    <Label text="Shipped Date"/>
+                    <Text id="txtShippedDate" text="{path: 'ShippedDate', type: 'sap.ui.model.type.DateTime', formatOptions: {style: 'medium'}}"/>
+                    <Label text="Freight"/>
+                    <Text id="txtFreight" text="{path: 'Freight', type: 'sap.ui.model.type.Float', formatOptions: {decimals: 2}}"/>
+                </form:SimpleForm>
+
+                <form:SimpleForm id="shipAddressForm" title="Shipping Address" editable="false">
+                    <Label text="Ship Name"/>
+                    <Text id="txtShipName" text="{ShipName}"/>
+                    <Label text="Address"/>
+                    <Text id="txtShipAddress" text="{ShipAddress}"/>
+                    <Label text="City"/>
+                    <Text id="txtShipCity" text="{ShipCity}"/>
+                    <Label text="Region"/>
+                    <Text id="txtShipRegion" text="{ShipRegion}"/>
+                    <Label text="Postal Code"/>
+                    <Text id="txtShipPostalCode" text="{ShipPostalCode}"/>
+                    <Label text="Country"/>
+                    <Text id="txtShipCountry" text="{ShipCountry}"/>
+                </form:SimpleForm>
+
+                <Title text="Order Items" titleStyle="H4" class="sapUiSmallMarginTop"/>
+                <Table id="orderItemsTable" items="{Order_Details}">
+                    <columns>
+                        <Column>
+                            <Text text="Product ID"/>
+                        </Column>
+                        <Column>
+                            <Text text="Unit Price"/>
+                        </Column>
+                        <Column>
+                            <Text text="Quantity"/>
+                        </Column>
+                        <Column>
+                            <Text text="Discount"/>
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{ProductID}"/>
+                                <Text text="{path: 'UnitPrice', type: 'sap.ui.model.type.Float', formatOptions: {decimals: 2}}"/>
+                                <Text text="{Quantity}"/>
+                                <Text text="{path: 'Discount', type: 'sap.ui.model.type.Float', formatOptions: {style: 'percent', decimals: 0}}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
